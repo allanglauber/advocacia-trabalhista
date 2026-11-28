@@ -72,6 +72,23 @@ details p{margin:10px 0 0}
 footer{background:var(--navy);color:#cfd6e3;padding:36px 0;font-size:.9rem}
 footer p{margin:.4rem 0}
 @media (max-width:600px){h1{font-size:1.65rem}.hero{padding:48px 0 56px}.quiz{padding:20px}}
+input[type=number]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.check{display:flex;gap:10px;align-items:center;margin:12px 0;font-weight:600;color:var(--navy)}
+.check input{width:18px;height:18px;accent-color:var(--navy)}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.opts label:has(input:checked){border-color:var(--navy);background:#f3f6fc}
+.opts input{accent-color:var(--navy)}
+.sep{border-top:1px solid var(--line);margin:18px 0}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.calc-table{width:100%;border-collapse:collapse;margin:12px 0}
+.calc-table th,.calc-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.calc-table th{font-size:.85rem;color:var(--muted);font-weight:600}
+.calc-table .num{text-align:right;white-space:nowrap}
+.total-big{font-size:2rem;font-weight:800;color:var(--navy);margin:4px 0}
+.c-alert{background:#fdecea;border-left:4px solid #b42318;padding:12px 16px;border-radius:8px;margin:12px 0}
+.c-note{background:#f3f6fc;border-left:4px solid var(--navy2);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -79,9 +96,118 @@ footer p{margin:.4rem 0}
 <header>
   <div class="wrap nav">
     <div class="brand">Leal <em>Advocacia</em></div>
-    <div style="display:flex;gap:18px;align-items:center"><a href="calculadora.html" style="color:#fff">Calculadora</a><a class="btn btn-sm wa-link" href="#" target="_blank" rel="noopener" style="background:#25d366;color:#fff">WhatsApp</a><a class="btn btn-sm" href="#triagem">Fazer triagem</a></div>
+    <div style="display:flex;gap:18px;align-items:center"><a href="#calculadora" style="color:#fff">Calculadora</a><a class="btn btn-sm wa-link" href="#" target="_blank" rel="noopener" style="background:#25d366;color:#fff">WhatsApp</a><a class="btn btn-sm" href="#triagem">Fazer triagem</a></div>
   </div>
 </header>
+
+<section class="section" id="calculadora" style="padding-top:28px">
+  <div class="wrap">
+    <p class="eyebrow">Estimativa gratuita</p>
+    <h2>Quanto pode ser o valor da sua ação?</h2>
+    <p class="muted">Preencha os dados abaixo e veja, em poucos segundos, uma estimativa aproximada dos valores que podem ser cobrados.</p>
+    <form id="c-calc" class="card" novalidate>
+      <fieldset>
+        <legend>1. Seu contrato</legend>
+        <div class="grid2">
+          <div>
+            <label class="field" for="c-salario">Último salário mensal (R$)</label>
+            <input type="number" id="c-salario" min="0" step="0.01" required placeholder="Ex.: 2500,00">
+            <p class="hint">Salário base, sem horas extras nem adicionais.</p>
+          </div>
+          <div>
+            <label class="field" for="c-inicio">Início do trabalho</label>
+            <input type="month" id="c-inicio" required>
+          </div>
+          <div id="c-box-fim">
+            <label class="field" for="c-fim">Fim do trabalho</label>
+            <input type="month" id="c-fim">
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="c-ainda"> Ainda trabalho nesta empresa</label>
+        <label class="field" style="margin-top:16px">Você foi dispensado sem justa causa?</label>
+        <div class="opts">
+          <label><input type="radio" name="sjc" value="sim" required> Sim</label>
+          <label><input type="radio" name="sjc" value="nao"> Não / pedi demissão</label>
+        </div>
+      </fieldset>
+      <div class="sep"></div>
+      <fieldset>
+        <legend>2. Trabalho sem carteira assinada</legend>
+        <label class="field" style="margin-top:0">Trabalhou sem registro em carteira?</label>
+        <div class="opts">
+          <label><input type="radio" name="sc" value="sim" required> Sim</label>
+          <label><input type="radio" name="sc" value="nao"> Não</label>
+        </div>
+        <div class="sub" id="c-box-sc" hidden>
+          <div class="grid2">
+            <div><label class="field" for="c-sc_inicio">Início sem registro</label><input type="month" id="c-sc_inicio"></div>
+            <div><label class="field" for="c-sc_fim">Fim sem registro</label><input type="month" id="c-sc_fim"></div>
+          </div>
+          <p class="hint">Se foi o período inteiro, use as mesmas datas do contrato.</p>
+        </div>
+      </fieldset>
+      <div class="sep"></div>
+      <fieldset>
+        <legend>3. Horas extras</legend>
+        <div class="grid2">
+          <div>
+            <label class="field" for="c-he">Horas extras por mês (média)</label>
+            <input type="number" id="c-he" min="0" step="1" value="0" required>
+            <p class="hint">Trabalho além de 8h por dia ou 44h por semana.</p>
+          </div>
+          <div>
+            <label class="field" for="c-hep">Percentual do adicional</label>
+            <select id="c-hep">
+              <option value="0.5">50% (dias úteis, regra mínima)</option>
+              <option value="1">100% (domingos e feriados, se aplicável)</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+      <div class="sep"></div>
+      <fieldset>
+        <legend>4. Insalubridade ou periculosidade</legend>
+        <label class="field" for="c-risco" style="margin-top:0">Você tinha direito a algum adicional de risco?</label>
+        <select id="c-risco">
+          <option value="nenhum">Nenhum</option>
+          <option value="insalubridade">Insalubridade</option>
+          <option value="periculosidade">Periculosidade</option>
+          <option value="ambos">Os dois (a estimativa usa o mais vantajoso)</option>
+        </select>
+        <div class="sub" id="c-box-ins" hidden>
+          <div class="grid2">
+            <div><label class="field" for="c-grau">Grau da insalubridade</label><select id="c-grau"><option value="10">Mínimo (10%)</option><option value="20">Médio (20%)</option><option value="40">Máximo (40%)</option></select></div>
+            <div><label class="field" for="c-base">Base de cálculo</label><select id="c-base"><option value="minimo">Salário mínimo (regra geral do art. 192 da CLT)</option><option value="contratual">Salário contratual</option></select></div>
+          </div>
+          <p class="hint">O grau é definido em perícia. A base é controvertida, por isso a estimativa mostra os dois valores.</p>
+        </div>
+      </fieldset>
+      <div class="sep"></div>
+      <fieldset>
+        <legend>5. Data do cálculo</legend>
+        <label class="field" for="c-ajuiz" style="margin-top:0">Mês previsto para ajuizar a ação</label>
+        <input type="month" id="c-ajuiz" required style="max-width:260px">
+        <p class="hint">O cálculo considera somente os últimos 5 anos a partir desta data.</p>
+      </fieldset>
+      <p class="err" id="c-erro" role="alert"></p>
+      <button type="submit" class="btn" style="margin-top:16px">Ver valor aproximado</button>
+    </form>
+
+    <section class="card" id="c-res" hidden>
+      <p class="eyebrow" style="color:var(--navy)">Valor aproximado da ação</p>
+      <p class="muted" style="margin-top:0">Estimativa bruta, sem correção monetária, juros ou honorários</p>
+      <div class="total-big" id="c-res-total"></div>
+      <table class="calc-table">
+        <thead><tr><th>Verba</th><th>Observação</th><th class="num">Valor</th></tr></thead>
+        <tbody id="c-res-tbody"></tbody>
+      </table>
+      <div id="c-res-alertas"></div>
+      <div id="c-res-notas"></div>
+      <div style="margin-top:18px"><a id="c-res-wa" class="btn wa" href="#" target="_blank" rel="noopener">Falar com o escritório sobre esse valor</a></div>
+      <p class="aviso" style="margin-top:18px">Estimativa simplificada, para orientação inicial. O valor real depende de provas e de decisão judicial, e não há garantia de resultado.</p>
+    </section>
+  </div>
+</section>
 
 <section class="hero">
   <div class="wrap hero-grid">
@@ -512,5 +638,189 @@ sincronizar();
 mostrar(0);
 </script>
 <a class="wa-link" href="#" target="_blank" rel="noopener" style="position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20;font-family:system-ui,sans-serif">Chamar no WhatsApp</a>
+<script>
+(function(){
+const $c = id => document.getElementById(id);
+const form = $c('c-calc');
+const cBRL = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+const SAL_MIN = 1621; // Decreto 12.797/2025, vigente desde 01/01/2026
+const mesIdx = s => { const [y, m] = s.split('-').map(Number); return y * 12 + (m - 1); };
+const mesTxt = s => { const [y, m] = s.split('-').map(Number); return String(m).padStart(2, '0') + '/' + y; };
+const cEl = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
+
+function setBloco(box, on){
+  box.hidden = !on;
+  box.querySelectorAll('input,select').forEach(c => {
+    c.required = on;
+    if(!on){
+      if(c.type === 'radio' || c.type === 'checkbox') c.checked = false;
+      else if(c.tagName === 'SELECT') c.selectedIndex = 0;
+      else c.value = '';
+    }
+  });
+}
+function sincronizar(){
+  setBloco($c('c-box-fim'), !$c('c-ainda').checked);
+  setBloco($c('c-box-sc'), form.sc.value === 'sim');
+  const r = $c('c-risco').value;
+  setBloco($c('c-box-ins'), r === 'insalubridade' || r === 'ambos');
+}
+form.addEventListener('change', sincronizar);
+$c('c-ainda').addEventListener('change', sincronizar);
+
+function coletar(){
+  const v = n => (form.elements[n] && form.elements[n].value.trim()) || '';
+  return {
+    salario: parseFloat($c('c-salario').value) || 0,
+    inicio: $c('c-inicio').value,
+    ainda: $c('c-ainda').checked,
+    fim: $c('c-fim').value,
+    sjc: v('sjc') === 'sim',
+    sc: v('sc') === 'sim',
+    sc_inicio: $c('c-sc_inicio').value,
+    sc_fim: $c('c-sc_fim').value,
+    he: parseFloat($c('c-he').value) || 0,
+    hep: parseFloat($c('c-hep').value),
+    risco: $c('c-risco').value,
+    grau: parseInt($c('c-grau').value, 10),
+    base: $c('c-base').value,
+    ajuiz: $c('c-ajuiz').value
+  };
+}
+
+function calcular(d){
+  const aj = mesIdx(d.ajuiz);
+  const limite = aj - 60;
+  const ini = mesIdx(d.inicio);
+  const fim = d.ainda ? aj : mesIdx(d.fim);
+  const iniEf = Math.max(ini, limite);
+  const contrato = Math.max(0, fim - iniEf + 1);
+
+  let sc = 0;
+  if(d.sc){
+    const a = Math.max(mesIdx(d.sc_inicio), iniEf);
+    const b = Math.min(mesIdx(d.sc_fim), fim);
+    sc = Math.max(0, b - a + 1);
+  }
+
+  const S = d.salario;
+  const linhas = [], alertas = [], notas = [];
+
+  if(sc > 0){
+    const fgts = S * 0.08 * sc;
+    linhas.push({rot:'FGTS não depositado (8%)', val:fgts, obs: sc + ' meses sem registro'});
+    if(d.sjc) linhas.push({rot:'Multa de 40% sobre o FGTS', val:fgts * 0.4, obs:'dispensa sem justa causa'});
+    linhas.push({rot:'13º salário proporcional', val:S * sc / 12, obs:'sobre o período sem registro'});
+    linhas.push({rot:'Férias proporcionais + 1/3', val:S * sc / 12 * 4 / 3, obs:'sobre o período sem registro'});
+  }
+
+  if(d.sjc && contrato > 0){
+    const dias = Math.min(30 + 3 * Math.floor(contrato / 12), 90);
+    linhas.push({rot:'Aviso prévio indenizado', val:S / 30 * dias, obs: dias + ' dias (30 + 3 por ano, até 90)'});
+  }
+
+  if(d.he > 0 && contrato > 0){
+    const he = d.he * (S / 220) * (1 + d.hep) * contrato;
+    linhas.push({rot:'Horas extras', val:he, obs: d.he + ' h/mês, adicional de ' + Math.round(d.hep * 100) + '%'});
+    linhas.push({rot:'Reflexos das horas extras', val:he * (1/12 + (4/3)/12 + 0.08), obs:'13º, férias + 1/3 e FGTS (estimativa)'});
+  }
+
+  const temIns = d.risco === 'insalubridade' || d.risco === 'ambos';
+  const temPer = d.risco === 'periculosidade' || d.risco === 'ambos';
+  const pct = d.grau / 100;
+  const insBase = d.base === 'minimo' ? SAL_MIN : S;
+  const insVal = insBase * pct * contrato;
+  const perVal = S * 0.30 * contrato;
+
+  if(contrato > 0 && temIns && temPer){
+    if(insVal >= perVal){
+      linhas.push({rot:'Insalubridade (' + d.grau + '%)', val:insVal, obs:'mais vantajosa que a periculosidade'});
+      notas.push('Periculosidade (30%) daria ' + cBRL.format(perVal) + '. Só um dos adicionais é pago, e o trabalhador pode escolher o mais vantajoso.');
+    } else {
+      linhas.push({rot:'Periculosidade (30%)', val:perVal, obs:'mais vantajosa que a insalubridade'});
+      notas.push('Insalubridade (' + d.grau + '%) daria ' + cBRL.format(insVal) + '. Só um dos adicionais é pago, e o trabalhador pode escolher o mais vantajoso.');
+    }
+  } else if(contrato > 0 && temIns){
+    linhas.push({rot:'Insalubridade (' + d.grau + '%)', val:insVal, obs: d.base === 'minimo' ? 'base: salário mínimo' : 'base: salário contratual'});
+  } else if(contrato > 0 && temPer){
+    linhas.push({rot:'Periculosidade (30%)', val:perVal, obs:'sobre o salário'});
+  }
+
+  if(temIns){
+    const alt = d.base === 'minimo' ? S : SAL_MIN;
+    notas.push('A base da insalubridade é controvertida. Com a outra base (' + (d.base === 'minimo' ? 'salário contratual' : 'salário mínimo') + ') a estimativa seria ' + cBRL.format(alt * pct * contrato) + '. O STF já afastou o salário mínimo em alguns casos; a definição depende do caso concreto.');
+  }
+
+  if(!d.ainda && aj - fim > 24){
+    alertas.push('A data de ajuizamento está mais de 2 anos após o fim do contrato. Pela regra bienal, a ação pode estar prescrita. Confira as datas.');
+  }
+  if(ini < limite){
+    alertas.push('Verbas anteriores aos últimos 5 anos da data de ajuizamento ficaram fora do cálculo (prescrição quinquenal).');
+  }
+
+  const total = linhas.reduce((s, l) => s + l.val, 0);
+  if(total === 0) alertas.push('Nenhuma verba entrou no cálculo com as datas e respostas informadas.');
+
+  return {linhas, alertas, notas, total};
+}
+
+function mostrar(d, r){
+  $c('c-res-total').textContent = cBRL.format(r.total);
+
+  const tb = $c('c-res-tbody');
+  tb.textContent = '';
+  r.linhas.forEach(l => {
+    const tr = document.createElement('tr');
+    tr.append(cEl('td', '', l.rot), cEl('td', 'muted', l.obs || ''), cEl('td', 'num', cBRL.format(l.val)));
+    tb.append(tr);
+  });
+
+  const al = $c('c-res-alertas');
+  al.textContent = '';
+  r.alertas.forEach(a => al.append(cEl('div', 'c-alert', a)));
+
+  const no = $c('c-res-notas');
+  no.textContent = '';
+  r.notas.forEach(n => no.append(cEl('div', 'c-note', n)));
+
+  const risco = $c('c-risco');
+  const msg = [
+    'Olá! Fiz a calculadora de direitos trabalhistas no site.',
+    'Valor aproximado da ação: ' + cBRL.format(r.total),
+    'Salário: ' + cBRL.format(d.salario),
+    'Período: ' + mesTxt(d.inicio) + ' a ' + (d.ainda ? 'atual' : mesTxt(d.fim)),
+    'Sem carteira: ' + (d.sc ? mesTxt(d.sc_inicio) + ' a ' + mesTxt(d.sc_fim) : 'não'),
+    'Dispensa sem justa causa: ' + (d.sjc ? 'sim' : 'não'),
+    'Horas extras por mês: ' + d.he,
+    'Adicional de risco: ' + risco.options[risco.selectedIndex].text,
+    'Gostaria de orientação.'
+  ].join('\n');
+  $c('c-res-wa').href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(msg);
+
+  $c('c-res').hidden = false;
+  $c('c-res').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  $c('c-erro').textContent = '';
+  if(!form.reportValidity()) return;
+  const d = coletar();
+  if(!d.ainda && mesIdx(d.fim) < mesIdx(d.inicio)){
+    $c('c-erro').textContent = 'O fim do trabalho não pode ser antes do início.';
+    return;
+  }
+  if(d.sc && mesIdx(d.sc_fim) < mesIdx(d.sc_inicio)){
+    $c('c-erro').textContent = 'O fim do período sem registro não pode ser antes do início.';
+    return;
+  }
+  mostrar(d, calcular(d));
+});
+
+const hoje = new Date();
+$c('c-ajuiz').value = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0');
+sincronizar();
+})();
+</script>
 </body>
 </html>
