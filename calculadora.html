@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de direitos trabalhistas | Allan Glauber Anchieta Leal Advocacia</title>
+<meta name="description" content="Estimativa de direitos trabalhistas: FGTS e 13º de trabalho sem carteira, horas extras, insalubridade e periculosidade.">
+<style>
+:root{--navy:#14213d;--navy2:#1f3564;--gold:#c9a227;--bg:#f5f6fa;--card:#fff;--text:#1d2530;--muted:#5d6878;--line:#e2e6ee;--r:14px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:17px}
+h1,h2,h3{line-height:1.25;color:var(--navy);margin:.2rem 0 .6rem}
+h1{font-size:2rem}
+h2{font-size:1.4rem}
+p{margin:.5rem 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;height:62px}
+.brand{font-weight:700}
+.brand em{color:var(--gold);font-style:normal}
+.nav a{color:#fff}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:48px 0 56px}
+.hero h1{color:#fff}
+.hero p{opacity:.92;max-width:680px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--gold);font-weight:700;margin:0}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.wa{background:#25d366;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin:24px 0}
+fieldset{border:0;margin:0 0 8px;padding:0}
+legend{font-weight:700;font-size:1.1rem;color:var(--navy);padding:0;margin-bottom:10px}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label.field{display:block;font-weight:600;color:var(--navy);margin:10px 0 4px;font-size:.95rem}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 0}
+input[type=number],input[type=month],select{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,button:focus-visible{outline:3px solid #cfd9ec;outline-offset:1px}
+.check{display:flex;gap:10px;align-items:center;margin:12px 0;font-weight:600;color:var(--navy)}
+.check input{width:18px;height:18px;accent-color:var(--navy)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.opts label:has(input:checked){border-color:var(--navy);background:#f3f6fc}
+.opts input{accent-color:var(--navy)}
+.sub{margin:10px 0 0;padding:14px 16px;border-left:4px solid var(--gold);background:#fffdf5;border-radius:8px}
+.sep{border-top:1px solid var(--line);margin:18px 0}
+.err{color:#b42318;font-weight:600;min-height:1.2em;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.85rem;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;color:var(--navy);border-bottom:0;font-size:1.05rem}
+.total{font-size:2rem;font-weight:800;color:var(--navy);margin:4px 0}
+.alert{background:#fdecea;border-left:4px solid #b42318;padding:12px 16px;border-radius:8px;margin:12px 0}
+.note{background:#f3f6fc;border-left:4px solid var(--navy2);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:.95rem}
+.aviso{font-size:.9rem;color:var(--muted)}
+footer{background:var(--navy);color:#cfd6e3;padding:32px 0;font-size:.9rem;margin-top:40px}
+footer p{margin:.4rem 0}
+footer a{color:var(--gold)}
+@media (max-width:600px){h1{font-size:1.6rem}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Leal <em>Advocacia</em></div>
+    <a href="index.html">← Voltar ao site</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Ferramenta gratuita</p>
+    <h1>Calculadora de direitos trabalhistas</h1>
+    <p>Faça uma estimativa do que pode ser cobrado por trabalho sem carteira, horas extras e adicionais de insalubridade ou periculosidade.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <form id="calc" class="card" novalidate>
+
+    <fieldset>
+      <legend>1. Seu contrato</legend>
+      <div class="grid2">
+        <div>
+          <label class="field" for="salario">Último salário mensal (R$)</label>
+          <input type="number" id="salario" min="0" step="0.01" required placeholder="Ex.: 2500,00">
+          <p class="hint">Salário base, sem horas extras nem adicionais.</p>
+        </div>
+        <div>
+          <label class="field" for="inicio">Início do trabalho</label>
+          <input type="month" id="inicio" required>
+        </div>
+        <div id="box-fim">
+          <label class="field" for="fim">Fim do trabalho</label>
+          <input type="month" id="fim">
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="ainda"> Ainda trabalho nesta empresa</label>
+      <label class="field" style="margin-top:16px">Você foi dispensado sem justa causa?</label>
+      <div class="opts">
+        <label><input type="radio" name="sjc" value="sim" required> Sim</label>
+        <label><input type="radio" name="sjc" value="nao"> Não / pedi demissão</label>
+      </div>
+    </fieldset>
+
+    <div class="sep"></div>
+
+    <fieldset>
+      <legend>2. Trabalho sem carteira assinada</legend>
+      <label class="field" style="margin-top:0">Trabalhou sem registro em carteira?</label>
+      <div class="opts">
+        <label><input type="radio" name="sc" value="sim" required> Sim</label>
+        <label><input type="radio" name="sc" value="nao"> Não</label>
+      </div>
+      <div class="sub" id="box-sc" hidden>
+        <div class="grid2">
+          <div>
+            <label class="field" for="sc_inicio">Início sem registro</label>
+            <input type="month" id="sc_inicio">
+          </div>
+          <div>
+            <label class="field" for="sc_fim">Fim sem registro</label>
+            <input type="month" id="sc_fim">
+          </div>
+        </div>
+        <p class="hint">Se foi o período inteiro, use as mesmas datas do contrato.</p>
+      </div>
+    </fieldset>
+
+    <div class="sep"></div>
+
+    <fieldset>
+      <legend>3. Horas extras</legend>
+      <div class="grid2">
+        <div>
+          <label class="field" for="he">Horas extras por mês (média)</label>
+          <input type="number" id="he" min="0" step="1" value="0" required>
+          <p class="hint">Trabalho além de 8h por dia ou 44h por semana.</p>
+        </div>
+        <div>
+          <label class="field" for="hep">Percentual do adicional</label>
+          <select id="hep">
+            <option value="0.5">50% (dias úteis, regra mínima)</option>
+            <option value="1">100% (domingos e feriados, se aplicável)</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="sep"></div>
+
+    <fieldset>
+      <legend>4. Insalubridade ou periculosidade</legend>
+      <label class="field" for="risco" style="margin-top:0">Você tinha direito a algum adicional de risco?</label>
+      <select id="risco">
+        <option value="nenhum">Nenhum</option>
+        <option value="insalubridade">Insalubridade</option>
+        <option value="periculosidade">Periculosidade</option>
+        <option value="ambos">Os dois (a calculadora usa o mais vantajoso)</option>
+      </select>
+      <div class="sub" id="box-ins" hidden>
+        <div class="grid2">
+          <div>
+            <label class="field" for="grau">Grau da insalubridade</label>
+            <select id="grau">
+              <option value="10">Mínimo (10%)</option>
+              <option value="20">Médio (20%)</option>
+              <option value="40">Máximo (40%)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field" for="base">Base de cálculo</label>
+            <select id="base">
+              <option value="minimo">Salário mínimo (regra geral do art. 192 da CLT)</option>
+              <option value="contratual">Salário contratual</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">O grau é definido em perícia. A base de cálculo é controvertida; por isso a estimativa mostra os dois valores.</p>
+      </div>
+    </fieldset>
+
+    <div class="sep"></div>
+
+    <fieldset>
+      <legend>5. Data do cálculo</legend>
+      <label class="field" for="ajuiz" style="margin-top:0">Mês previsto para ajuizar a ação</label>
+      <input type="month" id="ajuiz" required style="max-width:260px">
+      <p class="hint">O cálculo considera somente os últimos 5 anos a partir desta data.</p>
+    </fieldset>
+
+    <p class="err" id="erro" role="alert"></p>
+    <button type="submit" class="btn" style="margin-top:16px">Calcular estimativa</button>
+  </form>
+
+  <section class="card" id="res" hidden>
+    <p class="eyebrow" style="color:var(--navy)">Resultado da estimativa</p>
+    <p class="muted" style="margin-top:0">Valor total estimado (bruto)</p>
+    <div class="total" id="res-total"></div>
+
+    <table>
+      <thead>
+        <tr><th>Verba</th><th>Observação</th><th class="num">Valor</th></tr>
+      </thead>
+      <tbody id="res-tbody"></tbody>
+    </table>
+
+    <div id="res-alertas"></div>
+    <div id="res-notas"></div>
+
+    <div style="margin-top:18px">
+      <a id="res-wa" class="btn wa" href="#" target="_blank" rel="noopener">Falar com o escritório no WhatsApp</a>
+    </div>
+
+    <p class="aviso" style="margin-top:18px">Esta é uma estimativa simplificada e bruta. Não inclui correção monetária, juros, honorários, descontos de INSS e IR, aviso prévio do FGTS nem DSR. O valor real depende de provas e de decisão judicial, e não há garantia de resultado.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Allan Glauber Anchieta Leal Advocacia</strong></p>
+    <p>OAB/PA nº 28.596 · Rua Kalapalo, Quadra 61, Lote 20 · Parque dos Carajás, PA · Tel. (94) 98116-6475</p>
+    <p>Conteúdo informativo e de caráter geral. Não constitui consultoria jurídica nem promessa de resultado. Esta calculadora não armazena os dados digitados.</p>
+  </div>
+</footer>
+
+<script>
+/* ==== CONFIGURAÇÃO ==== */
+const WHATSAPP_NUMERO = '5594981166475'; // TROCAR pelo número do escritório: DDI + DDD + número, só dígitos
+const SALARIO_MINIMO = 1621;             // Decreto 12.797/2025, vigente desde 01/01/2026
+
+/* ==== UTILITÁRIOS ==== */
+const $ = id => document.getElementById(id);
+const form = $('calc');
+const BRL = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+const mesIdx = s => { const [y, m] = s.split('-').map(Number); return y * 12 + (m - 1); };
+const mesTexto = s => { const [y, m] = s.split('-').map(Number); return String(m).padStart(2, '0') + '/' + y; };
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+/* ==== CAMPOS CONDICIONAIS ==== */
+function setBloco(box, visivel){
+  box.hidden = !visivel;
+  box.querySelectorAll('input,select').forEach(c => {
+    c.required = visivel;
+    if(!visivel){
+      if(c.type === 'radio' || c.type === 'checkbox') c.checked = false;
+      else if(c.tagName === 'SELECT') c.selectedIndex = 0;
+      else c.value = '';
+    }
+  });
+}
+function sincronizar(){
+  setBloco($('box-fim'), !$('ainda').checked);
+  setBloco($('box-sc'), form.sc.value === 'sim');
+  const r = $('risco').value;
+  setBloco($('box-ins'), r === 'insalubridade' || r === 'ambos');
+}
+form.addEventListener('change', sincronizar);
+$('ainda').addEventListener('change', sincronizar);
+
+/* ==== COLETA ==== */
+function coletar(){
+  return {
+    salario: parseFloat($('salario').value) || 0,
+    inicio: $('inicio').value,
+    ainda: $('ainda').checked,
+    fim: $('fim').value,
+    sjc: form.sjc.value === 'sim',
+    sc: form.sc.value === 'sim',
+    sc_inicio: $('sc_inicio').value,
+    sc_fim: $('sc_fim').value,
+    he: parseFloat($('he').value) || 0,
+    hep: parseFloat($('hep').value),
+    risco: $('risco').value,
+    grau: parseInt($('grau').value, 10),
+    base: $('base').value,
+    ajuiz: $('ajuiz').value
+  };
+}
+
+/* ==== CÁLCULO ==== */
+function calcular(d){
+  const aj = mesIdx(d.ajuiz);
+  const limite = aj - 60;                          // prescrição quinquenal: 5 anos antes do ajuizamento
+  const ini = mesIdx(d.inicio);
+  const fim = d.ainda ? aj : mesIdx(d.fim);
+  const iniEf = Math.max(ini, limite);
+  const contrato = Math.max(0, fim - iniEf + 1);   // meses do contrato dentro da janela
+
+  let sc = 0;
+  if(d.sc){
+    const a = Math.max(mesIdx(d.sc_inicio), iniEf);
+    const b = Math.min(mesIdx(d.sc_fim), fim);
+    sc = Math.max(0, b - a + 1);
+  }
+
+  const S = d.salario;
+  const linhas = [];
+  const alertas = [];
+  const notas = [];
+
+  if(sc > 0){
+    const fgts = S * 0.08 * sc;
+    linhas.push({rot:'FGTS não depositado (8%)', val:fgts, obs: sc + ' meses sem registro'});
+    if(d.sjc) linhas.push({rot:'Multa de 40% sobre o FGTS', val:fgts * 0.4, obs:'dispensa sem justa causa'});
+    linhas.push({rot:'13º salário proporcional', val:S * sc / 12, obs:'sobre o período sem registro'});
+    linhas.push({rot:'Férias proporcionais + 1/3', val:S * sc / 12 * 4 / 3, obs:'sobre o período sem registro'});
+  }
+
+  if(d.sjc && contrato > 0){
+    const dias = Math.min(30 + 3 * Math.floor(contrato / 12), 90);
+    linhas.push({rot:'Aviso prévio indenizado', val:S / 30 * dias, obs: dias + ' dias (30 + 3 por ano, até 90)'});
+  }
+
+  if(d.he > 0 && contrato > 0){
+    const he = d.he * (S / 220) * (1 + d.hep) * contrato;
+    linhas.push({rot:'Horas extras', val:he, obs: d.he + ' h/mês, adicional de ' + Math.round(d.hep * 100) + '%'});
+    linhas.push({rot:'Reflexos das horas extras', val:he * (1/12 + (4/3)/12 + 0.08), obs:'13º, férias + 1/3 e FGTS (estimativa)'});
+  }
+
+  const temIns = d.risco === 'insalubridade' || d.risco === 'ambos';
+  const temPer = d.risco === 'periculosidade' || d.risco === 'ambos';
+  const pct = d.grau / 100;
+  const insBase = d.base === 'minimo' ? SALARIO_MINIMO : S;
+  const insVal = insBase * pct * contrato;
+  const perVal = S * 0.30 * contrato;
+
+  if(contrato > 0 && temIns && temPer){
+    if(insVal >= perVal){
+      linhas.push({rot:'Insalubridade (' + d.grau + '%)', val:insVal, obs:'mais vantajosa que a periculosidade'});
+      notas.push('Periculosidade (30%) daria ' + BRL.format(perVal) + '. Só um dos adicionais é pago, e o trabalhador pode escolher o mais vantajoso.');
+    } else {
+      linhas.push({rot:'Periculosidade (30%)', val:perVal, obs:'mais vantajosa que a insalubridade'});
+      notas.push('Insalubridade (' + d.grau + '%) daria ' + BRL.format(insVal) + '. Só um dos adicionais é pago, e o trabalhador pode escolher o mais vantajoso.');
+    }
+  } else if(contrato > 0 && temIns){
+    linhas.push({rot:'Insalubridade (' + d.grau + '%)', val:insVal, obs: d.base === 'minimo' ? 'base: salário mínimo' : 'base: salário contratual'});
+  } else if(contrato > 0 && temPer){
+    linhas.push({rot:'Periculosidade (30%)', val:perVal, obs:'sobre o salário'});
+  }
+
+  if(temIns){
+    const alt = d.base === 'minimo' ? S : SALARIO_MINIMO;
+    const valAlt = alt * pct * contrato;
+    notas.push('A base da insalubridade é controvertida. Com a outra base (' + (d.base === 'minimo' ? 'salário contratual' : 'salário mínimo') + ') a estimativa seria ' + BRL.format(valAlt) + '. O STF já afastou o salário mínimo em alguns casos; a definição depende do caso concreto.');
+  }
+
+  if(!d.ainda && aj - fim > 24){
+    alertas.push('A data de ajuizamento está mais de 2 anos após o fim do contrato. Pela regra bienal, a ação pode estar prescrita. Confira as datas.');
+  }
+  if(ini < limite){
+    alertas.push('Verbas anteriores aos últimos 5 anos da data de ajuizamento ficaram fora do cálculo (prescrição quinquenal).');
+  }
+
+  const total = linhas.reduce((s, l) => s + l.val, 0);
+  if(total === 0) alertas.push('Nenhuma verba entrou no cálculo com as datas e respostas informadas.');
+
+  return {linhas, alertas, notas, total};
+}
+
+/* ==== EXIBIÇÃO ==== */
+function mostrarResultado(d, r){
+  $('res-total').textContent = BRL.format(r.total);
+
+  const tbody = $('res-tbody');
+  tbody.textContent = '';
+  r.linhas.forEach(l => {
+    const tr = el('tr');
+    tr.append(el('td', '', l.rot), el('td', 'muted', l.obs || ''), el('td', 'num', BRL.format(l.val)));
+    tbody.append(tr);
+  });
+
+  const alertas = $('res-alertas');
+  alertas.textContent = '';
+  r.alertas.forEach(a => alertas.append(el('div', 'alert', a)));
+
+  const notas = $('res-notas');
+  notas.textContent = '';
+  r.notas.forEach(n => notas.append(el('div', 'note', n)));
+
+  const msg = [
+    'Olá! Fiz a calculadora de direitos trabalhistas no site.',
+    `Estimativa bruta: ${BRL.format(r.total)}`,
+    `Salário: ${BRL.format(d.salario)}`,
+    `Período: ${mesTexto(d.inicio)} a ${d.ainda ? 'atual' : mesTexto(d.fim)}`,
+    `Sem carteira: ${d.sc ? mesTexto(d.sc_inicio) + ' a ' + mesTexto(d.sc_fim) : 'não'}`,
+    `Dispensa sem justa causa: ${d.sjc ? 'sim' : 'não'}`,
+    `Horas extras por mês: ${d.he}`,
+    `Adicional de risco: ${$('risco').options[$('risco').selectedIndex].text}`,
+    'Gostaria de orientação.'
+  ].join('\n');
+  $('res-wa').href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(msg);
+
+  $('res').hidden = false;
+  $('res').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ==== ENVIO ==== */
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const erro = $('erro');
+  erro.textContent = '';
+  if(!form.reportValidity()) return;
+
+  const d = coletar();
+  if(!d.ainda && mesIdx(d.fim) < mesIdx(d.inicio)){
+    erro.textContent = 'O fim do trabalho não pode ser antes do início.';
+    return;
+  }
+  if(d.sc && mesIdx(d.sc_fim) < mesIdx(d.sc_inicio)){
+    erro.textContent = 'O fim do período sem registro não pode ser antes do início.';
+    return;
+  }
+  mostrarResultado(d, calcular(d));
+});
+
+/* ==== INÍCIO ==== */
+(function(){
+  const hoje = new Date();
+  $('ajuiz').value = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0');
+  sincronizar();
+document.querySelectorAll('.wa-link').forEach(a => { a.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent('Olá! Gostaria de orientação sobre direitos trabalhistas.'); });
+})();
+</script>
+<a class="wa-link" href="#" target="_blank" rel="noopener" style="position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20;font-family:system-ui,sans-serif">Chamar no WhatsApp</a>
+</body>
+</html>
