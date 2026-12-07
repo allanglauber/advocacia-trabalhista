@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sotrabalhista | Advogado trabalhista por videochamada, sem custo para começar</title>
+<meta name="description" content="Sofreu problema no trabalho? Conte seu caso, converse com um advogado trabalhista por videochamada e pague só se houver êxito.">
+<style>
+:root{--azul:#12315c;--azul2:#1d4f8f;--verde:#1f8a5b;--verde2:#17704a;--bg:#f5f7fb;--txt:#1c2633;--muted:#5b6777;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--bg);line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:var(--azul);color:#fff;padding:16px 0}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.5px}
+.logo span{color:#8fd3b0}
+.hero{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:60px 0 68px}
+.hero h1{font-size:2.3rem;line-height:1.15;max-width:760px}
+.hero .sub{font-size:1.15rem;margin-top:16px;max-width:640px;opacity:.95}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;padding:15px 26px;border-radius:8px;font-weight:700}
+.btn:hover{background:var(--verde2)}
+.btn-line{display:inline-block;border:2px solid #fff;color:#fff;text-decoration:none;padding:13px 24px;border-radius:8px;font-weight:700}
+.strip{background:#fff;border-bottom:1px solid #e2e7ef}
+.strip ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:18px 0;text-align:center;font-weight:600;color:var(--azul)}
+section{padding:56px 0}
+h2{font-size:1.75rem;color:var(--azul);margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:12px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card .n{display:inline-block;width:34px;height:34px;border-radius:50%;background:var(--azul);color:#fff;text-align:center;line-height:34px;font-weight:700;margin-bottom:10px}
+.card h3{font-size:1.05rem;margin-bottom:6px;color:var(--azul)}
+.card p{color:var(--muted);font-size:.95rem}
+.triagem{background:#eaf4ef}
+.box{background:var(--card);border-radius:14px;padding:30px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.q{margin-bottom:18px}
+.q p{font-weight:700;color:var(--azul);margin-bottom:8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{border:1px solid #cfd6e0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:.95rem}
+.opts input{margin-right:6px}
+.resultado{margin-top:18px;padding:18px;border-radius:10px;background:#f0f6ff;border-left:4px solid var(--azul2);display:none}
+.resultado strong{color:var(--azul)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none}
+.areas li{background:var(--card);padding:14px 18px;border-left:4px solid var(--verde);border-radius:8px}
+.porque{background:var(--azul);color:#fff}
+.porque h2{color:#fff}
+.porque .lead{color:#d6e0ee}
+.porque .card{background:rgba(255,255,255,.08);box-shadow:none}
+.porque .card h3{color:#fff}
+.porque .card p{color:#d6e0ee}
+.porque .n{background:var(--verde)}
+form{display:grid;gap:14px;max-width:560px}
+label{font-size:.9rem;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:11px 12px;border:1px solid #cfd6e0;border-radius:8px;width:100%}
+textarea{min-height:110px}
+.hint{font-size:.85rem;color:var(--muted);font-weight:400}
+.btn-form{background:var(--verde);border:0;color:#fff;padding:15px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.btn-form:hover{background:var(--verde2)}
+.faq details{background:var(--card);padding:16px 20px;border-radius:10px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;color:var(--azul)}
+.faq details p{margin-top:10px;color:var(--muted)}
+footer{background:#0d2442;color:#c9d4e4;padding:32px 0;font-size:.85rem}
+footer p+p{margin-top:10px}
+.advogados{background:#fff}
+.filtros{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.filtro{border:1px solid #cfd6e0;background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:.92rem;color:var(--azul)}
+.filtro.ativo{background:var(--azul);color:#fff;border-color:var(--azul)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.adv{background:var(--bg);border-radius:12px;padding:20px;text-align:center;border:1px solid #e2e7ef;display:flex;flex-direction:column;align-items:center;gap:6px}
+.adv.off{opacity:.8}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--azul2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem}
+.adv h3{font-size:1.02rem;color:var(--azul)}
+.adv .area{font-size:.88rem;color:var(--muted)}
+.badge{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-top:4px}
+.badge.on{background:#dff3ea;color:var(--verde2)}
+.badge.off{background:#e6e9ee;color:var(--muted)}
+.btn-adv{display:block;width:100%;margin-top:8px;text-align:center;text-decoration:none;background:var(--verde);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600}
+.btn-adv.off{background:#c7ced8;color:#4a5566;pointer-events:none}
+.escolha{border:0;display:grid;gap:8px}
+.escolha legend{font-weight:600;font-size:.9rem;margin-bottom:6px}
+.opcao{display:flex;gap:8px;align-items:center;font-weight:400;border:1px solid #cfd6e0;border-radius:8px;padding:10px 12px;cursor:pointer}
+.opcao input,.consent input{width:auto;margin:0}
+.consent{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.88rem}
+.consent input{margin-top:4px}
+@media (max-width:600px){.hero h1{font-size:1.75rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><div class="logo">Sotra<span>balhista</span></div></div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Foi demitido sem receber o que é seu? Fale com um advogado trabalhista hoje, sem pagar nada para começar.</h1>
+      <p class="sub">Você só paga honorários se houver êxito no seu caso. A conversa é por videochamada, direto na plataforma, e você escolhe quem vai atender.</p>
+      <div class="ctas">
+        <a class="btn" href="#cadastro">Quero falar com um advogado</a>
+        <a class="btn-line" href="#triagem">Quero saber se tenho direito</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>Sem custo para começar</li>
+        <li>Honorários só no êxito</li>
+        <li>Videochamada na plataforma</li>
+        <li>Seu contato não fica público</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="advogados" class="advogados">
+    <div class="wrap">
+      <h2>Advogados disponíveis agora</h2>
+      <p class="lead">Escolha quem quer atender e converse por videochamada. Você também pode ver os advogados indisponíveis no momento.</p>
+      <div class="filtros">
+        <button type="button" class="filtro ativo" data-f="todos">Todos</button>
+        <button type="button" class="filtro" data-f="disponivel">Disponíveis</button>
+        <button type="button" class="filtro" data-f="indisponivel">Indisponíveis</button>
+      </div>
+      <div class="galeria" id="galeria"></div>
+      <p class="hint">Status de disponibilidade informado pelos próprios advogados.</p>
+    </div>
+  </section>
+
+  <section id="triagem" class="triagem">
+    <div class="wrap">
+      <h2>Veja em 30 segundos se seu caso merece atenção</h2>
+      <p class="lead">Não precisa falar com ninguém para fazer essa checagem. Responda e receba uma orientação inicial.</p>
+      <div class="box">
+        <div class="q">
+          <p>1. Você ainda trabalha na empresa?</p>
+          <div class="opts">
+            <label><input type="radio" name="t1" value="nao"> Não, fui demitido(a)</label>
+            <label><input type="radio" name="t1" value="sim"> Sim</label>
+          </div>
+        </div>
+        <div class="q">
+          <p>2. Você recebeu todas as verbas da rescisão?</p>
+          <div class="opts">
+            <label><input type="radio" name="t2" value="nao"> Não recebi tudo</label>
+            <label><input type="radio" name="t2" value="sim"> Recebi tudo</label>
+            <label><input type="radio" name="t2" value="nao-sei"> Não sei</label>
+          </div>
+        </div>
+        <div class="q">
+          <p>3. Você trabalhou sem carteira assinada em algum período?</p>
+          <div class="opts">
+            <label><input type="radio" name="t3" value="sim"> Sim</label>
+            <label><input type="radio" name="t3" value="nao"> Não</label>
+          </div>
+        </div>
+        <div class="q">
+          <p>4. Fazia horas extras ou trabalhava em local insalubre ou perigoso?</p>
+          <div class="opts">
+            <label><input type="radio" name="t4" value="sim"> Sim</label>
+            <label><input type="radio" name="t4" value="nao"> Não</label>
+          </div>
+        </div>
+        <button class="btn-form" type="button" id="ver-resultado">Ver minha orientação inicial</button>
+        <div class="resultado" id="resultado"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <p class="lead">Do cadastro à conversa com o advogado, em poucos passos.</p>
+      <div class="steps">
+        <div class="card"><span class="n">1</span><h3>Conte seu caso</h3><p>Descreva o que aconteceu e anexe documentos, se tiver.</p></div>
+        <div class="card"><span class="n">2</span><h3>Receba sugestões</h3><p>Veja advogados compatíveis com o seu caso e compare os perfis.</p></div>
+        <div class="card"><span class="n">3</span><h3>Escolha quem atende</h3><p>Você decide com qual advogado quer conversar.</p></div>
+        <div class="card"><span class="n">4</span><h3>Videochamada</h3><p>A conversa acontece por vídeo, dentro da plataforma, com tempo mínimo de 15 minutos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="porque">
+    <div class="wrap">
+      <h2>Por que a Sotrabalhista</h2>
+      <p class="lead">Foi pensada para quem quer resolver o problema com segurança e sem complicação.</p>
+      <div class="steps">
+        <div class="card"><span class="n">✓</span><h3>Nada a pagar para começar</h3><p>Cadastrar o caso e conversar com o advogado não custa nada no início.</p></div>
+        <div class="card"><span class="n">✓</span><h3>Pague só se houver êxito</h3><p>Os honorários são definidos em contrato escrito com o advogado e cobrados só se o caso der certo.</p></div>
+        <div class="card"><span class="n">✓</span><h3>Atendimento rápido</h3><p>Uma videochamada pode ser suficiente para você entender o seu caso e os próximos passos.</p></div>
+        <div class="card"><span class="n">✓</span><h3>Privacidade</h3><p>Seu telefone não aparece em páginas públicas. Ele só é usado para o contato sobre o seu caso.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Temas que atendemos</h2>
+      <p class="lead">Se o seu problema está em uma dessas áreas, a gente conecta você ao advogado certo.</p>
+      <ul class="areas">
+        <li>Verbas rescisórias não pagas</li>
+        <li>Trabalho sem carteira assinada</li>
+        <li>FGTS e seguro-desemprego</li>
+        <li>Horas extras</li>
+        <li>Insalubridade e periculosidade</li>
+        <li>Assédio moral e sexual no trabalho</li>
+        <li>Acidente de trabalho</li>
+        <li>Dispensa discriminatória</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cadastro">
+    <div class="wrap">
+      <h2>Cadastre seu caso e escolha como seguir</h2>
+      <p class="lead">Leva menos de 3 minutos. Cadastrar é gratuito.</p>
+      <div class="box">
+        <form action="https://SEU-ENDPOINT-AQUI" method="post">
+          <label>Nome completo
+            <input type="text" name="nome" autocomplete="name" required>
+          </label>
+          <label>WhatsApp com DDD
+            <input type="tel" name="whatsapp" placeholder="(94) 90000-0000" pattern="\(?\d{2}\)?\s?9?\d{4}-?\d{4}" autocomplete="tel" required>
+            <span class="hint">Usado somente para falar com você sobre o seu caso.</span>
+          </label>
+          <label>Área do problema
+            <select name="area" required>
+              <option value="">Selecione</option>
+              <option>Verbas rescisórias</option>
+              <option>Sem carteira assinada</option>
+              <option>FGTS ou seguro-desemprego</option>
+              <option>Horas extras</option>
+              <option>Insalubridade ou periculosidade</option>
+              <option>Assédio</option>
+              <option>Acidente de trabalho</option>
+              <option>Outro</option>
+            </select>
+          </label>
+          <label>Descreva seu caso
+            <textarea name="descricao" required></textarea>
+          </label>
+          <fieldset class="escolha">
+            <legend>Como você quer seguir?</legend>
+            <label class="opcao"><input type="radio" name="modo" value="videochamada" required> Agendar um horário para videochamada</label>
+            <label class="opcao"><input type="radio" name="modo" value="analise"> Receber uma análise escrita do meu caso, sem conversa</label>
+          </fieldset>
+          <label>Melhor período para contato (opcional)
+            <select name="periodo">
+              <option value="">Tanto faz</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+              <option>Noite</option>
+            </select>
+          </label>
+          <label class="consent"><input type="checkbox" name="consentimento" required> Concordo que a Sotrabalhista use meus dados e meu WhatsApp para entrar em contato sobre este caso, conforme a Política de Privacidade.</label>
+          <button class="btn-form" type="submit">Enviar meu caso</button>
+          <span class="hint">Seu WhatsApp não aparece em páginas públicas. Veja a Política de Privacidade para saber como seus dados são usados.</span>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Preciso pagar para cadastrar meu caso?</summary><p>Não. Cadastrar o caso é gratuito e não há custo para começar.</p></details>
+      <details><summary>Como são cobrados os honorários?</summary><p>Os honorários são definidos em contrato escrito entre você e o advogado. Em muitos casos, são cobrados somente se houver êxito. Leia o contrato antes de aceitar.</p></details>
+      <details><summary>Meu WhatsApp ou telefone ficam expostos?</summary><p>Não aparecem em nenhuma página pública. Eles são usados para o contato sobre o seu caso, e você decide como seguir. Veja a Política de Privacidade para mais detalhes.</p></details>
+      <details><summary>Os advogados são da Sotrabalhista?</summary><p>Não. Os advogados são profissionais independentes, inscritos na OAB, que se cadastram na plataforma.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>A Sotrabalhista é uma plataforma que conecta pessoas a advogados trabalhistas independentes. Não é um escritório de advocacia e não garante resultado em nenhum caso.</p>
+    <p>As informações deste site, inclusive a checagem inicial, são gerais e não substituem a análise jurídica do seu caso.</p>
+    <p>&copy; 2026 Sotrabalhista. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Substituir pelos dados reais vindos da plataforma (cadastro dos advogados).
+  var ADVOGADOS = [
+    { nome: 'Advogado(a) 1', iniciais: 'A1', area: 'Verbas rescisórias', anos: 'X anos de atuação', online: true },
+    { nome: 'Advogado(a) 2', iniciais: 'A2', area: 'Horas extras e FGTS', anos: 'X anos de atuação', online: true },
+    { nome: 'Advogado(a) 3', iniciais: 'A3', area: 'Assédio no trabalho', anos: 'X anos de atuação', online: true },
+    { nome: 'Advogado(a) 4', iniciais: 'A4', area: 'Acidente de trabalho', anos: 'X anos de atuação', online: false },
+    { nome: 'Advogado(a) 5', iniciais: 'A5', area: 'Insalubridade e periculosidade', anos: 'X anos de atuação', online: false },
+    { nome: 'Advogado(a) 6', iniciais: 'A6', area: 'Trabalho sem carteira', anos: 'X anos de atuação', online: false }
+  ];
+
+  var galeria = document.getElementById('galeria');
+
+  function el(tag, cls, texto) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  }
+
+  function desenhar(filtro) {
+    galeria.innerHTML = '';
+    ADVOGADOS
+      .filter(function (a) {
+        if (filtro === 'disponivel') return a.online;
+        if (filtro === 'indisponivel') return !a.online;
+        return true;
+      })
+      .forEach(function (a) {
+        var card = el('article', 'adv' + (a.online ? '' : ' off'));
+        card.appendChild(el('div', 'avatar', a.iniciais));
+        card.appendChild(el('h3', '', a.nome));
+        card.appendChild(el('p', 'area', a.area));
+        card.appendChild(el('p', 'area', a.anos));
+        card.appendChild(el('span', 'badge ' + (a.online ? 'on' : 'off'), a.online ? 'Disponível agora' : 'Indisponível no momento'));
+        var acao = el('a', 'btn-adv' + (a.online ? '' : ' off'), a.online ? 'Conversar por vídeo' : 'Indisponível');
+        acao.href = a.online ? '#cadastro' : '#';
+        if (!a.online) acao.setAttribute('aria-disabled', 'true');
+        card.appendChild(acao);
+        galeria.appendChild(card);
+      });
+  }
+
+  document.querySelectorAll('.filtro').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.filtro').forEach(function (x) { x.classList.remove('ativo'); });
+      b.classList.add('ativo');
+      desenhar(b.getAttribute('data-f'));
+    });
+  });
+
+  desenhar('todos');
+})();
+
+(function () {
+  var btn = document.getElementById('ver-resultado');
+  var out = document.getElementById('resultado');
+  btn.addEventListener('click', function () {
+    var pontos = 0;
+    var respondidas = 0;
+    ['t1', 't2', 't3', 't4'].forEach(function (nome) {
+      var marcada = document.querySelector('input[name="' + nome + '"]:checked');
+      if (marcada) respondidas++;
+      var alerta = (nome === 't2' && (marcada && (marcada.value === 'nao' || marcada.value === 'nao-sei'))) ||
+                   (nome === 't3' && (marcada && marcada.value === 'sim')) ||
+                   (nome === 't4' && (marcada && marcada.value === 'sim'));
+      if (alerta) pontos++;
+    });
+    if (respondidas < 4) {
+      out.style.display = 'block';
+      out.innerHTML = '<strong>Responda as 4 perguntas</strong> para ver a orientação inicial.';
+      return;
+    }
+    var texto = pontos >= 2
+      ? '<strong>Pelas suas respostas, seu caso merece uma análise.</strong> Converse com um advogado para entender quais direitos podem ser verificados. Cadastrar é gratuito.'
+      : '<strong>Pelas suas respostas, ainda vale uma conversa.</strong> Um advogado pode esclarecer dúvidas que a checagem não cobre. Cadastrar é gratuito.';
+    out.style.display = 'block';
+    out.innerHTML = texto + ' <a href="#cadastro">Cadastrar meu caso</a>';
+  });
+})();
+</script>
+
+</body>
+</html>
