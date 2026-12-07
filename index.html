@@ -94,6 +94,14 @@ summary{cursor:pointer;font-weight:700;color:var(--navy)}
 details p{margin:10px 0 0}
 footer{background:var(--navy);color:#cfd6e3;padding:36px 0;font-size:.9rem}
 footer p{margin:.4rem 0}
+.agenda{padding:24px}
+.proximo{background:#eaf6ef;border-left:4px solid var(--ok);padding:14px 16px;border-radius:10px;margin-bottom:18px;font-weight:600;color:var(--navy)}
+.dias{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.dia h3{font-size:1rem;text-transform:capitalize;margin-bottom:8px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;color:var(--navy);cursor:pointer}
+.slot:hover{border-color:var(--navy)}
+.slot[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media (max-width:600px){h1{font-size:1.65rem}.hero{padding:48px 0 56px}.quiz{padding:20px}}
 input[type=number]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 .check{display:flex;gap:10px;align-items:center;margin:12px 0;font-weight:600;color:var(--navy)}
@@ -119,134 +127,26 @@ input[type=number]{width:100%;padding:12px 14px;border:2px solid var(--line);bor
 <header>
   <div class="wrap nav">
     <div class="brand">Leal <em>Advocacia</em></div>
-    <div style="display:flex;gap:18px;align-items:center"><a href="#calculadora" style="color:#fff">Calculadora</a><a class="btn btn-sm wa-link" href="#" target="_blank" rel="noopener" style="background:#25d366;color:#fff">WhatsApp</a><a class="btn btn-sm" href="#triagem">Fazer triagem</a></div>
+    <div style="display:flex;gap:18px;align-items:center"><a href="#calculadora" style="color:#fff">Calculadora</a><a class="btn btn-sm wa-link" href="#" target="_blank" rel="noopener" style="background:#25d366;color:#fff">WhatsApp</a><a class="btn btn-sm" href="#agenda">Agendar videochamada</a></div>
   </div>
 </header>
-
-<section class="section" id="calculadora" style="padding-top:28px">
-  <div class="wrap">
-    <p class="eyebrow">Estimativa gratuita</p>
-    <h2>Quanto pode ser o valor da sua ação?</h2>
-    <p class="muted">Preencha os dados abaixo e veja, em poucos segundos, uma estimativa aproximada dos valores que podem ser cobrados.</p>
-    <form id="c-calc" class="card" novalidate>
-      <fieldset>
-        <legend>1. Seu contrato</legend>
-        <div class="grid2">
-          <div>
-            <label class="field" for="c-salario">Último salário mensal (R$)</label>
-            <input type="number" id="c-salario" min="0" step="0.01" required placeholder="Ex.: 2500,00">
-            <p class="hint">Salário base, sem horas extras nem adicionais.</p>
-          </div>
-          <div>
-            <label class="field" for="c-inicio">Início do trabalho</label>
-            <input type="month" id="c-inicio" required>
-          </div>
-          <div id="c-box-fim">
-            <label class="field" for="c-fim">Fim do trabalho</label>
-            <input type="month" id="c-fim">
-          </div>
-        </div>
-        <label class="check"><input type="checkbox" id="c-ainda"> Ainda trabalho nesta empresa</label>
-        <label class="field" style="margin-top:16px">Você foi dispensado sem justa causa?</label>
-        <div class="opts">
-          <label><input type="radio" name="sjc" value="sim" required> Sim</label>
-          <label><input type="radio" name="sjc" value="nao"> Não / pedi demissão</label>
-        </div>
-      </fieldset>
-      <div class="sep"></div>
-      <fieldset>
-        <legend>2. Trabalho sem carteira assinada</legend>
-        <label class="field" style="margin-top:0">Trabalhou sem registro em carteira?</label>
-        <div class="opts">
-          <label><input type="radio" name="sc" value="sim" required> Sim</label>
-          <label><input type="radio" name="sc" value="nao"> Não</label>
-        </div>
-        <div class="sub" id="c-box-sc" hidden>
-          <div class="grid2">
-            <div><label class="field" for="c-sc_inicio">Início sem registro</label><input type="month" id="c-sc_inicio"></div>
-            <div><label class="field" for="c-sc_fim">Fim sem registro</label><input type="month" id="c-sc_fim"></div>
-          </div>
-          <p class="hint">Se foi o período inteiro, use as mesmas datas do contrato.</p>
-        </div>
-      </fieldset>
-      <div class="sep"></div>
-      <fieldset>
-        <legend>3. Horas extras</legend>
-        <div class="grid2">
-          <div>
-            <label class="field" for="c-he">Horas extras por mês (média)</label>
-            <input type="number" id="c-he" min="0" step="1" value="0" required>
-            <p class="hint">Trabalho além de 8h por dia ou 44h por semana.</p>
-          </div>
-          <div>
-            <label class="field" for="c-hep">Percentual do adicional</label>
-            <select id="c-hep">
-              <option value="0.5">50% (dias úteis, regra mínima)</option>
-              <option value="1">100% (domingos e feriados, se aplicável)</option>
-            </select>
-          </div>
-        </div>
-      </fieldset>
-      <div class="sep"></div>
-      <fieldset>
-        <legend>4. Insalubridade ou periculosidade</legend>
-        <label class="field" for="c-risco" style="margin-top:0">Você tinha direito a algum adicional de risco?</label>
-        <select id="c-risco">
-          <option value="nenhum">Nenhum</option>
-          <option value="insalubridade">Insalubridade</option>
-          <option value="periculosidade">Periculosidade</option>
-          <option value="ambos">Os dois (a estimativa usa o mais vantajoso)</option>
-        </select>
-        <div class="sub" id="c-box-ins" hidden>
-          <div class="grid2">
-            <div><label class="field" for="c-grau">Grau da insalubridade</label><select id="c-grau"><option value="10">Mínimo (10%)</option><option value="20">Médio (20%)</option><option value="40">Máximo (40%)</option></select></div>
-            <div><label class="field" for="c-base">Base de cálculo</label><select id="c-base"><option value="minimo">Salário mínimo (regra geral do art. 192 da CLT)</option><option value="contratual">Salário contratual</option></select></div>
-          </div>
-          <p class="hint">O grau é definido em perícia. A base é controvertida, por isso a estimativa mostra os dois valores.</p>
-        </div>
-      </fieldset>
-      <div class="sep"></div>
-      <fieldset>
-        <legend>5. Data do cálculo</legend>
-        <label class="field" for="c-ajuiz" style="margin-top:0">Mês previsto para ajuizar a ação</label>
-        <input type="month" id="c-ajuiz" required style="max-width:260px">
-        <p class="hint">O cálculo considera somente os últimos 5 anos a partir desta data.</p>
-      </fieldset>
-      <p class="err" id="c-erro" role="alert"></p>
-      <button type="submit" class="btn" style="margin-top:16px">Ver valor aproximado</button>
-    </form>
-
-    <section class="card" id="c-res" hidden>
-      <p class="eyebrow" style="color:var(--navy)">Valor aproximado da ação</p>
-      <p class="muted" style="margin-top:0">Estimativa bruta, sem correção monetária, juros ou honorários</p>
-      <div class="total-big" id="c-res-total"></div>
-      <table class="calc-table">
-        <thead><tr><th>Verba</th><th>Observação</th><th class="num">Valor</th></tr></thead>
-        <tbody id="c-res-tbody"></tbody>
-      </table>
-      <div id="c-res-alertas"></div>
-      <div id="c-res-notas"></div>
-      <div style="margin-top:18px"><a id="c-res-wa" class="btn wa" href="#" target="_blank" rel="noopener">Falar com o escritório sobre esse valor</a></div>
-      <p class="aviso" style="margin-top:18px">Estimativa simplificada, para orientação inicial. O valor real depende de provas e de decisão judicial, e não há garantia de resultado.</p>
-    </section>
-  </div>
-</section>
 
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
     <p class="eyebrow">Direito do Trabalho</p>
-    <h1>Trabalhou sem carteira assinada, fez horas extras ou tinha direito a insalubridade ou periculosidade?</h1>
-    <p class="lead">Responda 4 perguntas e veja quais direitos podem ser analisados no seu caso e até quando ainda é possível buscá-los.</p>
+    <h1>Tem problema trabalhista? Converse com o advogado por videochamada, ainda hoje.</h1>
+    <p class="lead">Escolha um horário na agenda, faça uma videochamada de 15 minutos e entenda quais direitos podem ser analisados no seu caso e até quando ainda é possível buscá-los.</p>
     <div class="hero-cta">
-      <a class="btn" href="#triagem">Preencha o teste</a>
-      <a id="hero-wa" class="btn wa" href="#" target="_blank" rel="noopener">Fale diretamente com um advogado</a>
+      <a class="btn" href="#agenda">Ver horários para videochamada</a>
+      <a class="btn" href="#triagem" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff">Responder 4 perguntas</a>
+      <a id="hero-wa" class="btn wa" href="#" target="_blank" rel="noopener">Ou fale pelo WhatsApp</a>
     </div>
     <p style="margin-top:14px">Ou ligue: <a href="tel:+5594981166475" style="color:#fff;font-weight:700">(94) 98116-6475</a></p>
     <ul class="trust">
       <li>Leva menos de 3 minutos</li>
       <li>Suas respostas não são enviadas a nenhum servidor</li>
-      <li>Conversa direta com o escritório pelo WhatsApp</li>
+      <li>Videochamada de 15 minutos com o advogado</li>
     </ul>
     </div>
     <div class="hero-art">
@@ -263,6 +163,23 @@ input[type=number]{width:100%;padding:12px 14px;border:2px solid var(--line);bor
         <circle cx="290" cy="240" r="38" fill="#c9a227"/>
         <path d="M272 240 L285 253 L309 227" fill="none" stroke="#14213d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="agenda" style="padding-top:40px">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--navy)">Videochamada de 15 minutos</p>
+    <h2>Escolha um horário e converse com o advogado</h2>
+    <p class="muted">Horários no fuso de Belém (UTC-3). Cada horário mostrado é um horário de atendimento disponível. Ao escolher um, você envia o pedido pelo WhatsApp e o advogado confirma.</p>
+    <div class="card agenda">
+      <div id="agenda-proximo" class="proximo"></div>
+      <div class="dias" id="agenda-dias"></div>
+      <div id="agenda-escolha" hidden>
+        <p style="margin-top:18px"><strong>Horário escolhido:</strong> <span id="agenda-escolhido"></span></p>
+        <a id="agenda-wa" class="btn wa" href="#" target="_blank" rel="noopener">Pedir este horário no WhatsApp</a>
+        <p class="hint">Seu pedido ainda não é uma confirmação. O advogado confirma o horário e envia o link da videochamada.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -445,6 +362,115 @@ input[type=number]{width:100%;padding:12px 14px;border:2px solid var(--line);bor
     <h2 style="color:#fff">Não quer preencher nada? Fale direto com a gente.</h2>
     <p style="opacity:.9">Atendimento pelo WhatsApp ou pelo telefone (94) 98116-6475.</p>
     <a class="btn wa wa-link" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<section class="section" id="calculadora" style="padding-top:28px">
+  <div class="wrap">
+    <p class="eyebrow">Estimativa gratuita</p>
+    <h2>Quanto pode ser o valor da sua ação?</h2>
+    <p class="muted">Preencha os dados abaixo e veja, em poucos segundos, uma estimativa aproximada dos valores que podem ser cobrados.</p>
+    <form id="c-calc" class="card" novalidate>
+      <fieldset>
+        <legend>1. Seu contrato</legend>
+        <div class="grid2">
+          <div>
+            <label class="field" for="c-salario">Último salário mensal (R$)</label>
+            <input type="number" id="c-salario" min="0" step="0.01" required placeholder="Ex.: 2500,00">
+            <p class="hint">Salário base, sem horas extras nem adicionais.</p>
+          </div>
+          <div>
+            <label class="field" for="c-inicio">Início do trabalho</label>
+            <input type="month" id="c-inicio" required>
+          </div>
+          <div id="c-box-fim">
+            <label class="field" for="c-fim">Fim do trabalho</label>
+            <input type="month" id="c-fim">
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="c-ainda"> Ainda trabalho nesta empresa</label>
+        <label class="field" style="margin-top:16px">Você foi dispensado sem justa causa?</label>
+        <div class="opts">
+          <label><input type="radio" name="sjc" value="sim" required> Sim</label>
+          <label><input type="radio" name="sjc" value="nao"> Não / pedi demissão</label>
+        </div>
+      </fieldset>
+      <div class="sep"></div>
+      <fieldset>
+        <legend>2. Trabalho sem carteira assinada</legend>
+        <label class="field" style="margin-top:0">Trabalhou sem registro em carteira?</label>
+        <div class="opts">
+          <label><input type="radio" name="sc" value="sim" required> Sim</label>
+          <label><input type="radio" name="sc" value="nao"> Não</label>
+        </div>
+        <div class="sub" id="c-box-sc" hidden>
+          <div class="grid2">
+            <div><label class="field" for="c-sc_inicio">Início sem registro</label><input type="month" id="c-sc_inicio"></div>
+            <div><label class="field" for="c-sc_fim">Fim sem registro</label><input type="month" id="c-sc_fim"></div>
+          </div>
+          <p class="hint">Se foi o período inteiro, use as mesmas datas do contrato.</p>
+        </div>
+      </fieldset>
+      <div class="sep"></div>
+      <fieldset>
+        <legend>3. Horas extras</legend>
+        <div class="grid2">
+          <div>
+            <label class="field" for="c-he">Horas extras por mês (média)</label>
+            <input type="number" id="c-he" min="0" step="1" value="0" required>
+            <p class="hint">Trabalho além de 8h por dia ou 44h por semana.</p>
+          </div>
+          <div>
+            <label class="field" for="c-hep">Percentual do adicional</label>
+            <select id="c-hep">
+              <option value="0.5">50% (dias úteis, regra mínima)</option>
+              <option value="1">100% (domingos e feriados, se aplicável)</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+      <div class="sep"></div>
+      <fieldset>
+        <legend>4. Insalubridade ou periculosidade</legend>
+        <label class="field" for="c-risco" style="margin-top:0">Você tinha direito a algum adicional de risco?</label>
+        <select id="c-risco">
+          <option value="nenhum">Nenhum</option>
+          <option value="insalubridade">Insalubridade</option>
+          <option value="periculosidade">Periculosidade</option>
+          <option value="ambos">Os dois (a estimativa usa o mais vantajoso)</option>
+        </select>
+        <div class="sub" id="c-box-ins" hidden>
+          <div class="grid2">
+            <div><label class="field" for="c-grau">Grau da insalubridade</label><select id="c-grau"><option value="10">Mínimo (10%)</option><option value="20">Médio (20%)</option><option value="40">Máximo (40%)</option></select></div>
+            <div><label class="field" for="c-base">Base de cálculo</label><select id="c-base"><option value="minimo">Salário mínimo (regra geral do art. 192 da CLT)</option><option value="contratual">Salário contratual</option></select></div>
+          </div>
+          <p class="hint">O grau é definido em perícia. A base é controvertida, por isso a estimativa mostra os dois valores.</p>
+        </div>
+      </fieldset>
+      <div class="sep"></div>
+      <fieldset>
+        <legend>5. Data do cálculo</legend>
+        <label class="field" for="c-ajuiz" style="margin-top:0">Mês previsto para ajuizar a ação</label>
+        <input type="month" id="c-ajuiz" required style="max-width:260px">
+        <p class="hint">O cálculo considera somente os últimos 5 anos a partir desta data.</p>
+      </fieldset>
+      <p class="err" id="c-erro" role="alert"></p>
+      <button type="submit" class="btn" style="margin-top:16px">Ver valor aproximado</button>
+    </form>
+
+    <section class="card" id="c-res" hidden>
+      <p class="eyebrow" style="color:var(--navy)">Valor aproximado da ação</p>
+      <p class="muted" style="margin-top:0">Estimativa bruta, sem correção monetária, juros ou honorários</p>
+      <div class="total-big" id="c-res-total"></div>
+      <table class="calc-table">
+        <thead><tr><th>Verba</th><th>Observação</th><th class="num">Valor</th></tr></thead>
+        <tbody id="c-res-tbody"></tbody>
+      </table>
+      <div id="c-res-alertas"></div>
+      <div id="c-res-notas"></div>
+      <div style="margin-top:18px"><a id="c-res-wa" class="btn wa" href="#" target="_blank" rel="noopener">Falar com o escritório sobre esse valor</a></div>
+      <p class="aviso" style="margin-top:18px">Estimativa simplificada, para orientação inicial. O valor real depende de provas e de decisão judicial, e não há garantia de resultado.</p>
+    </section>
   </div>
 </section>
 
@@ -653,6 +679,100 @@ document.getElementById('refazer').addEventListener('click', () => {
   document.getElementById('quiz-view').hidden = false;
   document.getElementById('triagem').scrollIntoView();
 });
+
+/* ==== AGENDA ==== */
+// Ajuste para a sua agenda real. Cada horário mostrado precisa ser um horário em que o advogado está disponível.
+const AGENDA = {
+  diasSemana: [1, 2, 3, 4, 5],            // 0 = domingo ... 6 = sábado
+  janelas: [['09:00', '12:00'], ['14:00', '18:00']],
+  passoMin: 30,                            // intervalo entre horários
+  antecedenciaMin: 15,                     // nunca mostrar horário com menos de 15 min de antecedência
+  diasAFrente: 7,
+  ocupados: []                             // horários já marcados, no formato 'AAAA-MM-DD HH:MM' (Belém)
+};
+const FUSO_OFFSET_H = 3;                   // America/Belem é UTC-3 e não tem horário de verão desde 2019
+const NOMES_DIA = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const agendaDias = document.getElementById('agenda-dias');
+const agendaProximo = document.getElementById('agenda-proximo');
+const agendaEscolha = document.getElementById('agenda-escolha');
+const agendaEscolhido = document.getElementById('agenda-escolhido');
+const agendaWa = document.getElementById('agenda-wa');
+let escolhido = false;
+
+const pad2 = n => String(n).padStart(2, '0');
+function dataBelem(instante){
+  const b = new Date(instante.getTime() - FUSO_OFFSET_H * 3600e3);
+  return { y: b.getUTCFullYear(), m: b.getUTCMonth(), d: b.getUTCDate() };
+}
+function instanteBelem(y, m, d, hh, mm){
+  return new Date(Date.UTC(y, m, d, hh + FUSO_OFFSET_H, mm));
+}
+
+function gerarHorarios(agora){
+  const minimo = agora.getTime() + AGENDA.antecedenciaMin * 60e3;
+  const hoje = dataBelem(agora);
+  const dias = [];
+  for(let i = 0; i < AGENDA.diasAFrente; i++){
+    const ref = new Date(Date.UTC(hoje.y, hoje.m, hoje.d + i));
+    const y = ref.getUTCFullYear(), m = ref.getUTCMonth(), d = ref.getUTCDate(), dow = ref.getUTCDay();
+    if(!AGENDA.diasSemana.includes(dow)) continue;
+    const slots = [];
+    AGENDA.janelas.forEach(([ini, fim]) => {
+      const [h1, m1] = ini.split(':').map(Number);
+      const [h2, m2] = fim.split(':').map(Number);
+      for(let t = h1 * 60 + m1; t + AGENDA.passoMin <= h2 * 60 + m2; t += AGENDA.passoMin){
+        const hh = Math.floor(t / 60), mm = t % 60;
+        const chave = `${y}-${pad2(m + 1)}-${pad2(d)} ${pad2(hh)}:${pad2(mm)}`;
+        if(instanteBelem(y, m, d, hh, mm).getTime() < minimo) continue;
+        if(AGENDA.ocupados.includes(chave)) continue;
+        slots.push({ label: `${pad2(hh)}:${pad2(mm)}` });
+      }
+    });
+    if(slots.length) dias.push({ i, y, m, d, dow, slots });
+  }
+  return dias;
+}
+
+function escolherHorario(dia, slot, botao){
+  document.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  botao.setAttribute('aria-pressed', 'true');
+  escolhido = true;
+  const txt = `${NOMES_DIA[dia.dow]}, ${dia.d} de ${MESES[dia.m]}, às ${slot.label} (horário de Belém)`;
+  agendaEscolhido.textContent = txt;
+  agendaWa.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(
+    'Olá! Quero uma videochamada de 15 minutos sobre direito trabalhista no horário: ' + txt + '.');
+  agendaEscolha.hidden = false;
+}
+
+function renderAgenda(){
+  const dias = gerarHorarios(new Date());
+  agendaDias.textContent = '';
+  if(!dias.length){
+    agendaProximo.textContent = 'No momento não há horários disponíveis. Fale pelo WhatsApp para verificar.';
+    return;
+  }
+  const primeiro = dias[0];
+  const quando = primeiro.i === 0 ? 'hoje' : primeiro.i === 1 ? 'amanhã' : NOMES_DIA[primeiro.dow];
+  agendaProximo.textContent = `Próximo horário: ${quando}, às ${primeiro.slots[0].label} (horário de Belém)`;
+  dias.forEach(dia => {
+    const bloco = el('div', 'dia');
+    bloco.append(el('h3', '', `${NOMES_DIA[dia.dow]}, ${dia.d} de ${MESES[dia.m]}`));
+    const grade = el('div', 'slots');
+    dia.slots.forEach(slot => {
+      const b = el('button', 'slot', slot.label);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => escolherHorario(dia, slot, b));
+      grade.append(b);
+    });
+    bloco.append(grade);
+    agendaDias.append(bloco);
+  });
+}
+
+renderAgenda();
+// Atualiza a lista a cada minuto, para o "próximo horário" acompanhar o relógio.
+setInterval(() => { if(!escolhido) renderAgenda(); }, 60000);
 
 /* ==== INÍCIO ==== */
 document.getElementById('hero-wa').href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent('Olá! Gostaria de falar com um advogado sobre direito trabalhista.');
