@@ -681,15 +681,8 @@ document.getElementById('refazer').addEventListener('click', () => {
 });
 
 /* ==== AGENDA ==== */
-// Ajuste para a sua agenda real. Cada horário mostrado precisa ser um horário em que o advogado está disponível.
-const AGENDA = {
-  diasSemana: [1, 2, 3, 4, 5],            // 0 = domingo ... 6 = sábado
-  janelas: [['09:00', '12:00'], ['14:00', '18:00']],
-  passoMin: 30,                            // intervalo entre horários
-  antecedenciaMin: 15,                     // nunca mostrar horário com menos de 15 min de antecedência
-  diasAFrente: 7,
-  ocupados: []                             // horários já marcados, no formato 'AAAA-MM-DD HH:MM' (Belém)
-};
+// Lê o arquivo agenda.json publicado junto da página. Só aparecem horários que estão nele.
+const ANTECEDENCIA_MIN = 15;
 const FUSO_OFFSET_H = 3;                   // America/Belem é UTC-3 e não tem horário de verão desde 2019
 const NOMES_DIA = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const agendaDias = document.getElementById('agenda-dias');
@@ -700,78 +693,77 @@ const agendaWa = document.getElementById('agenda-wa');
 let escolhido = false;
 
 const pad2 = n => String(n).padStart(2, '0');
-function dataBelem(instante){
-  const b = new Date(instante.getTime() - FUSO_OFFSET_H * 3600e3);
-  return { y: b.getUTCFullYear(), m: b.getUTCMonth(), d: b.getUTCDate() };
+const isoDe = (y, m, d) => `${y}-${pad2(m)}-${pad2(d)}`;
+function hojeBelem(){
+  const b = new Date(Date.now() - FUSO_OFFSET_H * 3600e3);
+  return isoDe(b.getUTCFullYear(), b.getUTCMonth() + 1, b.getUTCDate());
 }
-function instanteBelem(y, m, d, hh, mm){
-  return new Date(Date.UTC(y, m, d, hh + FUSO_OFFSET_H, mm));
+function somaDias(iso, n){
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + n));
+  return isoDe(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
 }
-
-function gerarHorarios(agora){
-  const minimo = agora.getTime() + AGENDA.antecedenciaMin * 60e3;
-  const hoje = dataBelem(agora);
-  const dias = [];
-  for(let i = 0; i < AGENDA.diasAFrente; i++){
-    const ref = new Date(Date.UTC(hoje.y, hoje.m, hoje.d + i));
-    const y = ref.getUTCFullYear(), m = ref.getUTCMonth(), d = ref.getUTCDate(), dow = ref.getUTCDay();
-    if(!AGENDA.diasSemana.includes(dow)) continue;
-    const slots = [];
-    AGENDA.janelas.forEach(([ini, fim]) => {
-      const [h1, m1] = ini.split(':').map(Number);
-      const [h2, m2] = fim.split(':').map(Number);
-      for(let t = h1 * 60 + m1; t + AGENDA.passoMin <= h2 * 60 + m2; t += AGENDA.passoMin){
-        const hh = Math.floor(t / 60), mm = t % 60;
-        const chave = `${y}-${pad2(m + 1)}-${pad2(d)} ${pad2(hh)}:${pad2(mm)}`;
-        if(instanteBelem(y, m, d, hh, mm).getTime() < minimo) continue;
-        if(AGENDA.ocupados.includes(chave)) continue;
-        slots.push({ label: `${pad2(hh)}:${pad2(mm)}` });
-      }
-    });
-    if(slots.length) dias.push({ i, y, m, d, dow, slots });
-  }
-  return dias;
+function instanteBelem(iso, hora){
+  const [y, m, d] = iso.split('-').map(Number);
+  const [hh, mm] = hora.split(':').map(Number);
+  return new Date(Date.UTC(y, m - 1, d, hh + FUSO_OFFSET_H, mm));
 }
-
-function escolherHorario(dia, slot, botao){
+function textoDia(iso){
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return `${NOMES_DIA[dt.getUTCDay()]}, ${d} de ${MESES[m - 1]}`;
+}
+async function carregarAgenda(){
+  try {
+    const r = await fetch('agenda.json', { cache: 'no-store' });
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+function horariosLivres(agenda){
+  if(!agenda || !/^\d{4}-\d{2}-\d{2}$/.test(agenda.data || '') || !Array.isArray(agenda.horarios)) return [];
+  const minimo = Date.now() + ANTECEDENCIA_MIN * 60e3;
+  return [...new Set(agenda.horarios)]
+    .filter(h => /^\d{2}:\d{2}$/.test(h))
+    .map(h => ({ label: h, inst: instanteBelem(agenda.data, h) }))
+    .filter(s => s.inst.getTime() >= minimo)
+    .sort((a, b) => a.inst - b.inst);
+}
+function escolherHorario(agenda, slot, botao){
   document.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed', 'false'));
   botao.setAttribute('aria-pressed', 'true');
   escolhido = true;
-  const txt = `${NOMES_DIA[dia.dow]}, ${dia.d} de ${MESES[dia.m]}, às ${slot.label} (horário de Belém)`;
+  const txt = `${textoDia(agenda.data)}, às ${slot.label} (horário de Belém)`;
   agendaEscolhido.textContent = txt;
   agendaWa.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(
     'Olá! Quero uma videochamada de 15 minutos sobre direito trabalhista no horário: ' + txt + '.');
   agendaEscolha.hidden = false;
 }
-
-function renderAgenda(){
-  const dias = gerarHorarios(new Date());
+async function renderAgenda(){
+  const agenda = await carregarAgenda();
+  const livres = horariosLivres(agenda);
   agendaDias.textContent = '';
-  if(!dias.length){
+  if(!livres.length){
     agendaProximo.textContent = 'No momento não há horários disponíveis. Fale pelo WhatsApp para verificar.';
     return;
   }
-  const primeiro = dias[0];
-  const quando = primeiro.i === 0 ? 'hoje' : primeiro.i === 1 ? 'amanhã' : NOMES_DIA[primeiro.dow];
-  agendaProximo.textContent = `Próximo horário: ${quando}, às ${primeiro.slots[0].label} (horário de Belém)`;
-  dias.forEach(dia => {
-    const bloco = el('div', 'dia');
-    bloco.append(el('h3', '', `${NOMES_DIA[dia.dow]}, ${dia.d} de ${MESES[dia.m]}`));
-    const grade = el('div', 'slots');
-    dia.slots.forEach(slot => {
-      const b = el('button', 'slot', slot.label);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => escolherHorario(dia, slot, b));
-      grade.append(b);
-    });
-    bloco.append(grade);
-    agendaDias.append(bloco);
+  const hoje = hojeBelem();
+  const quando = agenda.data === hoje ? 'hoje' : agenda.data === somaDias(hoje, 1) ? 'amanhã' : textoDia(agenda.data);
+  agendaProximo.textContent = `Próximo horário: ${quando}, às ${livres[0].label} (horário de Belém)`;
+  const bloco = el('div', 'dia');
+  bloco.append(el('h3', '', textoDia(agenda.data)));
+  const grade = el('div', 'slots');
+  livres.forEach(slot => {
+    const b = el('button', 'slot', slot.label);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => escolherHorario(agenda, slot, b));
+    grade.append(b);
   });
+  bloco.append(grade);
+  agendaDias.append(bloco);
 }
-
 renderAgenda();
-// Atualiza a lista a cada minuto, para o "próximo horário" acompanhar o relógio.
+// Atualiza a cada minuto para o "próximo horário" acompanhar o relógio e o arquivo.
 setInterval(() => { if(!escolhido) renderAgenda(); }, 60000);
 
 /* ==== INÍCIO ==== */
