@@ -120,6 +120,22 @@ input[type=number]{width:100%;padding:12px 14px;border:2px solid var(--line);bor
 .total-big{font-size:2rem;font-weight:800;color:var(--navy);margin:4px 0}
 .c-alert{background:#fdecea;border-left:4px solid #b42318;padding:12px 16px;border-radius:8px;margin:12px 0}
 .c-note{background:#f3f6fc;border-left:4px solid var(--navy2);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:.95rem}
+.alt{background:#fff}
+@media (max-width:600px){
+  .section{padding:40px 0}
+  .hero{padding:40px 0 48px}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%;text-align:center}
+  .nav{height:auto;padding:12px 0;flex-wrap:wrap;gap:10px}
+  .nav > div:last-child{width:100%;justify-content:space-between;gap:8px!important}
+  .nav > div:last-child a[href="#calculadora"]{display:none}
+  .nav .btn-sm{padding:8px 12px;font-size:.85rem}
+  h2{font-size:1.35rem}
+  .split{grid-template-columns:1fr}
+  .perfil img,.perfil svg{width:120px;height:120px}
+  .agenda{padding:18px}
+  .wa-link{width:100%;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -182,7 +198,7 @@ input[type=number]{width:100%;padding:12px 14px;border:2px solid var(--line);bor
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="wrap">
     <h2>Direitos que muita gente deixa de cobrar</h2>
     <p class="muted">Situações comuns no dia a dia que podem gerar valores a receber.</p>
