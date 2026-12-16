@@ -5,65 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de direitos trabalhistas | Allan Glauber Anchieta Leal Advocacia</title>
 <meta name="description" content="Estimativa de direitos trabalhistas: FGTS e 13º de trabalho sem carteira, horas extras, insalubridade e periculosidade.">
-<style>
-:root{--navy:#14213d;--navy2:#1f3564;--gold:#c9a227;--bg:#f5f6fa;--card:#fff;--text:#1d2530;--muted:#5d6878;--line:#e2e6ee;--r:14px}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:17px}
-h1,h2,h3{line-height:1.25;color:var(--navy);margin:.2rem 0 .6rem}
-h1{font-size:2rem}
-h2{font-size:1.4rem}
-p{margin:.5rem 0}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px}
-.muted{color:var(--muted)}
-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
-.nav{display:flex;justify-content:space-between;align-items:center;height:62px}
-.brand{font-weight:700}
-.brand em{color:var(--gold);font-style:normal}
-.nav a{color:#fff}
-.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:48px 0 56px}
-.hero h1{color:#fff}
-.hero p{opacity:.92;max-width:680px}
-.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--gold);font-weight:700;margin:0}
-.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
-.btn.wa{background:#25d366;color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin:24px 0}
-fieldset{border:0;margin:0 0 8px;padding:0}
-legend{font-weight:700;font-size:1.1rem;color:var(--navy);padding:0;margin-bottom:10px}
-.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-label.field{display:block;font-weight:600;color:var(--navy);margin:10px 0 4px;font-size:.95rem}
-.hint{font-size:.85rem;color:var(--muted);margin:4px 0 0}
-input[type=number],input[type=month],select{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-input:focus,select:focus,button:focus-visible{outline:3px solid #cfd9ec;outline-offset:1px}
-.check{display:flex;gap:10px;align-items:center;margin:12px 0;font-weight:600;color:var(--navy)}
-.check input{width:18px;height:18px;accent-color:var(--navy)}
-.opts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
-.opts label{border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
-.opts label:has(input:checked){border-color:var(--navy);background:#f3f6fc}
-.opts input{accent-color:var(--navy)}
-.sub{margin:10px 0 0;padding:14px 16px;border-left:4px solid var(--gold);background:#fffdf5;border-radius:8px}
-.sep{border-top:1px solid var(--line);margin:18px 0}
-.err{color:#b42318;font-weight:600;min-height:1.2em;margin:10px 0 0}
-table{width:100%;border-collapse:collapse;margin:12px 0}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.85rem;color:var(--muted);font-weight:600}
-td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tfoot td{font-weight:700;color:var(--navy);border-bottom:0;font-size:1.05rem}
-.total{font-size:2rem;font-weight:800;color:var(--navy);margin:4px 0}
-.alert{background:#fdecea;border-left:4px solid #b42318;padding:12px 16px;border-radius:8px;margin:12px 0}
-.note{background:#f3f6fc;border-left:4px solid var(--navy2);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:.95rem}
-.aviso{font-size:.9rem;color:var(--muted)}
-footer{background:var(--navy);color:#cfd6e3;padding:32px 0;font-size:.9rem;margin-top:40px}
-footer p{margin:.4rem 0}
-footer a{color:var(--gold)}
-@media (max-width:600px){h1{font-size:1.6rem}.card{padding:18px}}
-</style>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tema.css">
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <div class="brand">Leal <em>Advocacia</em></div>
+    <a href="index.html" class="logo-box"><img src="logo-dourado.png" alt="Leal Advocacia" width="560" height="333"></a>
     <a href="index.html">← Voltar ao site</a>
   </div>
 </header>
@@ -195,7 +147,7 @@ footer a{color:var(--gold)}
   </form>
 
   <section class="card" id="res" hidden>
-    <p class="eyebrow" style="color:var(--navy)">Resultado da estimativa</p>
+    <p class="eyebrow">Resultado da estimativa</p>
     <p class="muted" style="margin-top:0">Valor total estimado (bruto)</p>
     <div class="total" id="res-total"></div>
 
@@ -219,6 +171,7 @@ footer a{color:var(--gold)}
 
 <footer>
   <div class="wrap">
+    <p><a class="site-escritorio" href="https://lealadvocacia.net/">Conheça o escritório Leal Advocacia: civil, criminal e trabalhista →</a></p>
     <p><strong>Allan Glauber Anchieta Leal Advocacia</strong></p>
     <p>OAB/PA nº 28.596 · Rua Kalapalo, Quadra 61, Lote 20 · Parque dos Carajás, PA · Tel. (94) 98116-6475</p>
     <p>Conteúdo informativo e de caráter geral. Não constitui consultoria jurídica nem promessa de resultado. Esta calculadora não armazena os dados digitados.</p>
@@ -423,6 +376,6 @@ form.addEventListener('submit', e => {
 document.querySelectorAll('.wa-link').forEach(a => { a.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent('Olá! Gostaria de orientação sobre direitos trabalhistas.'); });
 })();
 </script>
-<a class="wa-link" href="#" target="_blank" rel="noopener" style="position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20;font-family:system-ui,sans-serif">Chamar no WhatsApp</a>
+<a class="wa-link wa-flutuante" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
 </body>
 </html>
